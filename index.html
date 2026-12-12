@@ -1,37 +1,172 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Bank Interest Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123b70;
+    color: white;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+    color: #64748b;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #123b70;
+}
+
+.calculator {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    background: #123b70;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+</style>
 </head>
+
 <body>
-    <h1>Bank Interest Calculator</h1>
 
-    <label>Principal Amount (₹)</label>
-    <input type="number" id="amount"><br><br>
+<header>
+    <h1>My Banking Dashboard</h1>
+    <p>Welcome to your Banking Calculator</p>
+</header>
 
-    <label>Interest Rate (%)</label>
-    <input type="number" id="rate"><br><br>
+<div class="container">
 
-    <label>Time (Years)</label>
-    <input type="number" id="time"><br><br>
+    <div class="cards">
 
-    <button onclick="calculate()">Calculate</button>
+        <div class="card">
+            <h3>Banking Services</h3>
+            <p>01</p>
+        </div>
 
-    <h2 id="result"></h2>
+        <div class="card">
+            <h3>Interest Calculator</h3>
+            <p>02</p>
+        </div>
 
-    <script>
-        function calculate() {
-            let p = Number(document.getElementById("amount").value);
-            let r = Number(document.getElementById("rate").value);
-            let t = Number(document.getElementById("time").value);
+        <div class="card">
+            <h3>Financial Tools</h3>
+            <p>03</p>
+        </div>
 
-            let interest = (p * r * t) / 100;
+    </div>
 
-            document.getElementById("result").innerText =
-                "Interest: ₹" + interest.toFixed(2) +
-                " | Total: ₹" + (p + interest).toFixed(2);
-        }
-    </script>
+    <div class="calculator">
+
+        <h2>Simple Interest Calculator</h2>
+
+        <label>Principal Amount (₹)</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <label>Interest Rate (%)</label>
+        <input type="number" id="rate" placeholder="Enter rate">
+
+        <label>Time (Years)</label>
+        <input type="number" id="time" placeholder="Enter years">
+
+        <button onclick="calculate()">Calculate Interest</button>
+
+        <div id="result"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculate() {
+
+    let p = Number(document.getElementById("amount").value);
+    let r = Number(document.getElementById("rate").value);
+    let t = Number(document.getElementById("time").value);
+
+    if (p <= 0 || r <= 0 || t <= 0) {
+        document.getElementById("result").innerHTML =
+        "Please enter valid positive values.";
+        return;
+    }
+
+    let interest = (p * r * t) / 100;
+    let total = p + interest;
+
+    document.getElementById("result").innerHTML =
+    "Interest: ₹" + interest.toFixed(2) +
+    "<br>Total Amount: ₹" + total.toFixed(2);
+
+}
+
+</script>
+
 </body>
 </html>
