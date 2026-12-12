@@ -168,5 +168,69 @@ function calculate() {
 
 </script>
 
+<!-- Fixed Deposit Calculator -->
+
+<div class="calculator">
+
+    <h2>Fixed Deposit (FD) Calculator</h2>
+
+    <label>Deposit Amount (₹)</label>
+    <input type="number" id="fdAmount" placeholder="Enter deposit amount">
+
+    <label>Annual Interest Rate (%)</label>
+    <input type="number" id="fdRate" placeholder="Enter interest rate">
+
+    <label>Deposit Period (Years)</label>
+    <input type="number" id="fdTime" placeholder="Enter years">
+
+    <label>Compounding Frequency</label>
+    <select id="fdFrequency">
+        <option value="1">Yearly</option>
+        <option value="2">Half-yearly</option>
+        <option value="4" selected>Quarterly</option>
+        <option value="12">Monthly</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="calculateFD()">Calculate FD</button>
+
+    <div id="fdResult"></div>
+
+</div>
+
+<script>
+
+function calculateFD() {
+
+    let p = Number(document.getElementById("fdAmount").value);
+    let r = Number(document.getElementById("fdRate").value);
+    let t = Number(document.getElementById("fdTime").value);
+    let n = Number(document.getElementById("fdFrequency").value);
+
+    if (p <= 0 || r <= 0 || t <= 0) {
+        document.getElementById("fdResult").innerHTML =
+        "Please enter valid positive values.";
+        return;
+    }
+
+    let maturity = p * Math.pow(1 + r / (100 * n), n * t);
+    let interest = maturity - p;
+
+    document.getElementById("fdResult").innerHTML =
+    "Interest Earned: ₹" + interest.toFixed(2) +
+    "<br>Maturity Amount: ₹" + maturity.toFixed(2);
+
+}
+</script>
+
+    select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
 </body>
 </html>
